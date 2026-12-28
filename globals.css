@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #050a18;
+  --color-panel: #0a1128;
+  --color-panel2: #101b38;
+  --color-line: #1c2a4d;
+  --color-ink: #e8eefb;
+  --color-muted: #9fb0d0;
+  --color-accent: #4aa8ff;
+  --color-cyan: #2dd4e6;
+  --color-good: #5fd6a0;
+  --color-warn: #f2b45a;
+  --color-bad: #ff7a85;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(45, 120, 220, 0.12), transparent 60%),
+    var(--color-bg);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #26365e transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel2);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover {
+  border-color: #35508f;
+  background: #14234a;
+}
+.btn-primary {
+  background: #1b5fbf;
+  border-color: #2d7be0;
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #2370d6;
+}
+.btn-active {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+.input {
+  min-height: 44px;
+  width: 100%;
+  border-radius: 0.7rem;
+  border: 1px solid var(--color-line);
+  background: #0b1431;
+  padding: 0 0.85rem;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+}
+.input::placeholder {
+  color: #7385ab;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip[aria-pressed="true"],
+.chip.on {
+  background: rgba(45, 212, 230, 0.12);
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+.card {
+  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, rgba(16, 27, 56, 0.7), rgba(10, 17, 40, 0.85));
+  border-radius: 1rem;
+}
+.label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+.skeleton {
+  background: linear-gradient(90deg, #0f1a38 0%, #17254a 50%, #0f1a38 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 0.5rem;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.leaflet-container {
+  background: #07102a;
+  font-family: var(--font-sans);
+}
+.leaflet-control-attribution {
+  background: rgba(5, 10, 24, 0.75) !important;
+  color: #9fb0d0 !important;
+  font-size: 10px;
+}
+.leaflet-control-attribution a {
+  color: #7cc4ff !important;
+}
+.leaflet-bar a {
+  width: 38px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+}
+.safe-b {
+  padding-bottom: env(safe-area-inset-bottom);
+}
